@@ -39,7 +39,7 @@ function slideBody(s: StorySlide): HTMLElement {
             'ol',
             { className: 'st-items' },
             sl.items.map((it, i) =>
-              h('li', { style: `--d:${300 + i * 140}ms` }, h('span', { className: 'st-n' }, String(i + 1)), h('span', { className: 'st-l' }, it.label.split(' — ')[0]!), it.display ? h('span', { className: 'st-v' }, it.display) : null),
+              h('li', { style: `--d:${300 + i * 140}ms` }, h('span', { className: 'st-n' }, String(i + 1)), h('span', { className: 'st-l' }, it.label.split(' · ')[0]!), it.display ? h('span', { className: 'st-v' }, it.display) : null),
             ),
           ),
         );
@@ -56,21 +56,21 @@ function slideBody(s: StorySlide): HTMLElement {
       h('p', { className: 'st-kicker' }, 'unwrapped'),
       h('h2', { className: 'st-cover-title' }, s.title),
       h('p', { className: 'st-caption' }, s.sub),
-      h('p', { className: 'st-hint' }, 'Tap to continue →'),
+      h('p', { className: 'st-hint' }, 'tap to start'),
     );
   }
   if (s.kind === 'app') {
     return h('div', { className: 'st st-app' }, h('span', { className: 'st-glyph' }, svg(glyph(s.theme, 120))), h('p', { className: 'st-kicker' }, s.name), h('h2', { className: 'st-verb' }, s.verb));
   }
   // outro
-  const btn = h('button', { className: 'btn primary big', type: 'button' }, 'Save my card 📸');
+  const btn = h('button', { className: 'btn primary big', type: 'button' }, 'Save my card');
   btn.addEventListener('click', async (e) => {
     e.stopPropagation();
     btn.disabled = true;
-    btn.textContent = 'Making your card…';
+    btn.textContent = 'Making it…';
     await s.onShare();
     btn.disabled = false;
-    btn.textContent = 'Save my card 📸';
+    btn.textContent = 'Save my card';
   });
   return h(
     'div',

@@ -126,16 +126,16 @@ function summarize(data: YouTubeData, period: Period): Summary {
   const perDay = watches.length / Math.max(1, days.size);
 
   const slides: Slide[] = [
-    { kind: 'big', kicker: `YouTube, ${when}`, value: fmt(watches.length), unit: 'videos', caption: `About ${perDay.toFixed(0)} a day on the days you watched.` },
+    { kind: 'big', kicker: `YouTube, ${when}`, value: fmt(watches.length), unit: 'videos', caption: `About ${perDay.toFixed(0)} a day, on days you opened it.` },
   ];
-  if (topChannels[0]) slides.push({ kind: 'big', kicker: 'Your channel', value: topChannels[0].label, caption: `${topChannels[0].display}. Basically a subscriber-in-chief.` });
-  if (topChannels.length > 2) slides.push({ kind: 'list', kicker: 'Top channels', title: 'Where your evenings went', items: topChannels.slice(0, 5) });
-  if (shorts > 20) slides.push({ kind: 'big', kicker: 'Shorts', value: fmt(shorts), unit: 'shorts', caption: `${pct(shorts, videos.length)}% of everything you watched was vertical.` });
+  if (topChannels[0]) slides.push({ kind: 'big', kicker: 'Your channel', value: topChannels[0].label, caption: `${topChannels[0].display}, more than any other channel.` });
+  if (topChannels.length > 2) slides.push({ kind: 'list', kicker: 'Top channels', title: 'Top channels', items: topChannels.slice(0, 5) });
+  if (shorts > 20) slides.push({ kind: 'big', kicker: 'Shorts', value: fmt(shorts), unit: 'shorts', caption: `${pct(shorts, videos.length)}% of everything you watched.` });
   slides.push({ kind: 'clock', kicker: 'Your watching clock', title: type.name, hours, caption: type.caption });
-  if (topRewatch[0]) slides.push({ kind: 'quote', kicker: 'Couldn’t stop rewatching', text: topRewatch[0].label, caption: `Watched ${topRewatch[0].display}.` });
+  if (topRewatch[0]) slides.push({ kind: 'quote', kicker: 'Most rewatched', text: topRewatch[0].label, caption: `Watched ${topRewatch[0].display}.` });
   slides.push({ kind: 'big', kicker: 'Biggest binge', value: fmt(bigDay[1]), unit: 'videos', caption: `on ${niceDay(bigDay[0])}. ${favDay[0]}s are your YouTube day.` });
   if (songs.length > 20) slides.push({ kind: 'big', kicker: 'YouTube Music', value: fmt(songs.length), unit: 'songs', caption: 'played through YouTube Music.' });
-  if (ads > 0) slides.push({ kind: 'big', kicker: 'Ads you clicked', value: fmt(ads), caption: 'Google counts these in your history too.' });
+  if (ads > 0) slides.push({ kind: 'big', kicker: 'Ads you clicked', value: fmt(ads), caption: 'Google keeps these in your history too.' });
   if (period === 'all' && first) slides.push({ kind: 'quote', kicker: 'The first video in your history', text: first.title, caption: `${first.channel ? `by ${first.channel}, ` : ''}${niceDate(first.t)}.` });
 
   return {
@@ -214,6 +214,6 @@ export const youtube: Source<YouTubeData> = {
       'Download the ZIP from the email Google sends.',
     ],
     drop: 'The takeout-….zip file (or just watch-history.json).',
-    tip: 'Only select YouTube — a full Google export can be many gigabytes.',
+    tip: 'Only tick YouTube. A full Google export can be many gigabytes.',
   },
 };

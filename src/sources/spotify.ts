@@ -119,8 +119,8 @@ function summarize(data: SpotifyData, period: Period): Summary {
   const pods = plays.filter((p) => p.show);
   const totalMin = minutes(plays.reduce((s, p) => s + p.ms, 0));
   const artistMin = countBy(music, (p) => p.artist, (p) => minutes(p.ms));
-  const trackPlays = countBy(music.filter((p) => p.ms >= COUNTS_AS_PLAY), (p) => `${p.track} — ${p.artist}`);
-  const albumMin = countBy(music, (p) => (p.album ? `${p.album} — ${p.artist}` : undefined), (p) => minutes(p.ms));
+  const trackPlays = countBy(music.filter((p) => p.ms >= COUNTS_AS_PLAY), (p) => `${p.track} · ${p.artist}`);
+  const albumMin = countBy(music, (p) => (p.album ? `${p.album} · ${p.artist}` : undefined), (p) => minutes(p.ms));
   const showMin = countBy(pods, (p) => p.show, (p) => minutes(p.ms));
   const hours = hourClock(plays.map((p) => p.t), (i) => plays[i]!.ms);
   const type = chronotype(hours);
@@ -130,7 +130,7 @@ function summarize(data: SpotifyData, period: Period): Summary {
   const skips = data.extended ? music.filter((p) => p.skipped).length : 0;
 
   // "On repeat": the most plays of one song in a single day.
-  const perDay = countBy(music.filter((p) => p.ms >= COUNTS_AS_PLAY), (p) => `${dayKey(p.t)}|${p.track} — ${p.artist}`);
+  const perDay = countBy(music.filter((p) => p.ms >= COUNTS_AS_PLAY), (p) => `${dayKey(p.t)}|${p.track} · ${p.artist}`);
   const repeat = [...perDay].sort((a, b) => b[1] - a[1])[0];
 
   const topArtists = top(artistMin, 10, (v) => hoursDisplay(v));
@@ -143,23 +143,23 @@ function summarize(data: SpotifyData, period: Period): Summary {
       kicker: `Spotify, ${when}`,
       value: fmt(totalMin / 60),
       unit: 'hours',
-      caption: days >= 1 ? `That's ${days.toFixed(1)} full days of sound.` : `${fmt(totalMin)} minutes of sound.`,
+      caption: days >= 1 ? `That's ${days.toFixed(1)} days, back to back.` : `${fmt(totalMin)} minutes in total.`,
     },
   ];
-  if (topArtists[0]) slides.push({ kind: 'big', kicker: 'Your number one artist', value: topArtists[0].label, caption: `${topArtists[0].display} together. That's commitment.` });
-  if (topArtists.length > 2) slides.push({ kind: 'list', kicker: 'Top artists', title: 'On heavy rotation', items: topArtists.slice(0, 5) });
-  if (topTracks.length) slides.push({ kind: 'list', kicker: 'Top songs', title: topTracks[0]!.label.split(' — ')[0]!, items: topTracks.slice(0, 5) });
+  if (topArtists[0]) slides.push({ kind: 'big', kicker: 'Your number one artist', value: topArtists[0].label, caption: `${topArtists[0].display}, more than anyone else.` });
+  if (topArtists.length > 2) slides.push({ kind: 'list', kicker: 'Top artists', title: 'The ones on repeat', items: topArtists.slice(0, 5) });
+  if (topTracks.length) slides.push({ kind: 'list', kicker: 'Top songs', title: topTracks[0]!.label.split(' · ')[0]!, items: topTracks.slice(0, 5) });
   slides.push({ kind: 'clock', kicker: 'Your listening clock', title: type.name, hours, caption: type.caption });
   if (repeat && repeat[1] >= 5) {
     const [day, song] = repeat[0].split('|');
-    slides.push({ kind: 'quote', kicker: 'On repeat', text: song!.split(' — ')[0]!, caption: `${repeat[1]} plays on ${niceDay(day!)}. We all have that day.` });
+    slides.push({ kind: 'quote', kicker: 'On repeat', text: song!.split(' · ')[0]!, caption: `${repeat[1]} plays on ${niceDay(day!)}.` });
   }
   if (data.extended && music.length > 50) {
-    slides.push({ kind: 'big', kicker: 'The skip button', value: `${pct(skips, music.length)}%`, caption: `of songs got skipped. ${pct(skips, music.length) > 30 ? 'Picky.' : 'Easy to please.'}` });
+    slides.push({ kind: 'big', kicker: 'The skip button', value: `${pct(skips, music.length)}%`, caption: 'of songs got skipped before the end.' });
   }
   slides.push({ kind: 'big', kicker: 'Most music in a day', value: hoursDisplay(bigDay[1]), caption: `on ${niceDay(bigDay[0])}.` });
   if (period === 'all' && first) {
-    slides.push({ kind: 'quote', kicker: 'Where it all began', text: first.track!, caption: `by ${first.artist}, on ${niceDate(first.t)}. The first song in your data.` });
+    slides.push({ kind: 'quote', kicker: 'Where it all began', text: first.track!, caption: `by ${first.artist}, on ${niceDate(first.t)}. The oldest song in your data.` });
   }
 
   return {
@@ -189,7 +189,7 @@ function summarize(data: SpotifyData, period: Period): Summary {
     share: [
       { label: 'hours listened', value: fmt(totalMin / 60) },
       { label: 'top artist', value: topArtists[0]?.label ?? '—' },
-      { label: 'top song', value: topTracks[0]?.label.split(' — ')[0] ?? '—' },
+      { label: 'top song', value: topTracks[0]?.label.split(' · ')[0] ?? '—' },
       { label: 'listening style', value: type.name },
     ],
   };
@@ -225,11 +225,11 @@ export const spotify: Source<SpotifyData> = {
     wait: '~5 days (account data) · up to 30 days (all-time history)',
     steps: [
       'Go to spotify.com → Account → Privacy settings (or “Account privacy”).',
-      'Tick “Extended streaming history” for your all-time history — best results.',
-      'Or tick “Account data” for the last year only — arrives faster.',
+      'Tick “Extended streaming history” to get every year. This gives the best results.',
+      'Or tick “Account data” for just the last year. It arrives sooner.',
       'Confirm the email Spotify sends. When the download email arrives, download the ZIP.',
     ],
     drop: 'The my_spotify_data.zip file as it is.',
-    tip: 'Request it now — you can come back when the email arrives.',
+    tip: 'Request it now and come back when the email arrives.',
   },
 };

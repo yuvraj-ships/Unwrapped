@@ -166,7 +166,7 @@ function summarize(data: WhatsAppData, period: Period): Summary {
     { kind: 'big', kicker: `WhatsApp, ${when}`, value: fmt(all.length), unit: 'messages', caption: chats.length > 1 ? `across ${chats.length} chats.` : `in “${chats[0]!.name}”.` },
   ];
   if (topPeople.length > 1) {
-    slides.push({ kind: 'list', kicker: 'The talkers', title: `${topPeople[0]!.label} sent the most`, items: topPeople.slice(0, 5) });
+    slides.push({ kind: 'list', kicker: 'Most messages', title: `${topPeople[0]!.label} sent the most`, items: topPeople.slice(0, 5) });
   }
   if (starterTop[0]) {
     slides.push({ kind: 'big', kicker: 'Who texts first?', value: starterTop[0].label, caption: `started the conversation ${starterTop[0].display}.` });
@@ -176,11 +176,11 @@ function summarize(data: WhatsAppData, period: Period): Summary {
   }
   slides.push({ kind: 'clock', kicker: 'When you chat', title: type.name, hours, caption: type.caption });
   const emo = top(emojiCounts, 5);
-  if (emo.length) slides.push({ kind: 'list', kicker: 'Said it with emoji', title: `${emo[0]!.label} was the favourite`, items: emo });
+  if (emo.length) slides.push({ kind: 'list', kicker: 'Top emoji', title: `${emo[0]!.label} was the favourite`, items: emo });
   if (streak.length > 2) {
-    slides.push({ kind: 'big', kicker: 'Longest streak', value: String(streak.length), unit: 'days', caption: `of chatting every single day, starting ${niceDay(streak.start!)}.` });
+    slides.push({ kind: 'big', kicker: 'Longest streak', value: String(streak.length), unit: 'days', caption: `in a row without a quiet day, from ${niceDay(streak.start!)}.` });
   }
-  slides.push({ kind: 'quote', kicker: 'Busiest day', text: niceDay(busiest[0]), caption: `${fmt(busiest[1])} messages in one day. Something happened.` });
+  slides.push({ kind: 'quote', kicker: 'Busiest day', text: niceDay(busiest[0]), caption: `${fmt(busiest[1])} messages in one day.` });
 
   return {
     empty: false,
@@ -242,10 +242,10 @@ export const whatsapp: Source<WhatsAppData> = {
     steps: [
       'Open the chat (or group) in WhatsApp.',
       'Tap the name at the top → scroll down → Export chat.',
-      'Choose “Without media” — it is faster and all you need.',
+      'Choose “Without media”. It’s faster and has everything we need.',
       'Save or send the file to your computer. Repeat for more chats.',
     ],
-    drop: 'The .zip or .txt file(s) — you can drop several chats at once.',
+    drop: 'The .zip or .txt file. Several chats at once is fine.',
     tip: 'Everyone in an exported chat appears in the stats. Only share screenshots your friends are happy with.',
   },
 };

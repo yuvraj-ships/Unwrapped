@@ -112,14 +112,14 @@ function summarize(data: NetflixData, period: Period): Summary {
 
   const slides: Slide[] = [
     timed
-      ? { kind: 'big', kicker: `Netflix, ${when}`, value: fmt(totalMin / 60), unit: 'hours', caption: `That's ${(totalMin / 60 / 24).toFixed(1)} days of screen time.` }
+      ? { kind: 'big', kicker: `Netflix, ${when}`, value: fmt(totalMin / 60), unit: 'hours', caption: `That's ${(totalMin / 60 / 24).toFixed(1)} days, back to back.` }
       : { kind: 'big', kicker: `Netflix, ${when}`, value: fmt(views.length), unit: 'titles', caption: 'episodes and films, start to finish.' },
   ];
-  if (topShows[0]) slides.push({ kind: 'big', kicker: 'Your most-watched', value: topShows[0].label, caption: `${topShows[0].display}. A true fan.` });
-  if (topShows.length > 2) slides.push({ kind: 'list', kicker: 'Top shows', title: 'Your watchlist, really', items: topShows.slice(0, 5) });
+  if (topShows[0]) slides.push({ kind: 'big', kicker: 'Your most-watched', value: topShows[0].label, caption: `${topShows[0].display}, more than anything else.` });
+  if (topShows.length > 2) slides.push({ kind: 'list', kicker: 'Top shows', title: 'What you actually watched', items: topShows.slice(0, 5) });
   if (binge && binge[1] >= 3) {
     const [day, show] = binge[0].split('|');
-    slides.push({ kind: 'big', kicker: 'Binge record', value: String(binge[1]), unit: 'episodes', caption: `of ${show} on ${niceDay(day!)}. “Just one more.”` });
+    slides.push({ kind: 'big', kicker: 'Binge record', value: String(binge[1]), unit: 'episodes', caption: `of ${show}, all on ${niceDay(day!)}.` });
   }
   slides.push({ kind: 'clock', kicker: 'When you watch', title: type.name, hours, caption: type.caption });
   slides.push({ kind: 'big', kicker: 'Biggest Netflix day', value: timed ? hoursDisplay(bigDay[1]) : `${fmt(bigDay[1])}`, unit: timed ? undefined : 'titles', caption: `on ${niceDay(bigDay[0])}.` });

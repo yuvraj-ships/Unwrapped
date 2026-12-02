@@ -20,11 +20,11 @@ interface Mini {
 const NIGHT = [7, 5, 3, 1, 0, 0, 0, 1, 2, 3, 3, 4, 5, 4, 4, 4, 5, 6, 8, 10, 12, 13, 12, 10];
 
 const MINIS: Mini[] = [
-  { id: 'spotify', kicker: 'Spotify · 2026', value: '1,284', unit: 'hours', caption: '53 full days of sound.' },
-  { id: 'whatsapp', kicker: 'Who texts first?', value: 'Meera', caption: 'started 231 conversations.' },
-  { id: 'youtube', kicker: 'Your watching clock', caption: 'Night owl. 41% after 10 PM.', hours: NIGHT },
-  { id: 'instagram', kicker: 'Who has your data', value: '214', unit: 'advertisers', caption: 'uploaded a list with you on it.' },
-  { id: 'netflix', kicker: 'Binge record', value: '9', unit: 'episodes', caption: 'of one show, in a single day.' },
+  { id: 'spotify', kicker: 'Spotify · 2026', value: '1,284', unit: 'hours', caption: 'About 53 days, back to back.' },
+  { id: 'whatsapp', kicker: 'Who texts first?', value: 'Meera', caption: 'started the chat 231 times.' },
+  { id: 'youtube', kicker: 'Your watching clock', caption: '41% of it after 10 PM.', hours: NIGHT },
+  { id: 'instagram', kicker: 'Who has your data', value: '214', unit: 'advertisers', caption: 'have a list with your name on it.' },
+  { id: 'netflix', kicker: 'Binge record', value: '9', unit: 'episodes', caption: 'of one show in a single day.' },
 ];
 
 function miniSlide(m: Mini): HTMLElement {
@@ -74,11 +74,11 @@ export function heroPhone(): HTMLElement {
 }
 
 const STICKERS: { text: string; id: SourceId; pos: string; depth: number; rot: number }[] = [
-  { text: '🔥 22-day streak', id: 'whatsapp', pos: 'top:6%;left:-6%', depth: 26, rot: -6 },
-  { text: '🎧 Neon Monsoon · 98 h', id: 'spotify', pos: 'top:28%;right:-12%', depth: -22, rot: 5 },
-  { text: '👀 37 don’t follow back', id: 'instagram', pos: 'bottom:24%;left:-14%', depth: 34, rot: 4 },
-  { text: '🌙 Night owl', id: 'youtube', pos: 'bottom:6%;right:-4%', depth: -30, rot: -5 },
-  { text: '⚡ replies in 41 sec', id: 'netflix', pos: 'top:52%;right:-18%', depth: 18, rot: -3 },
+  { text: '22-day streak', id: 'whatsapp', pos: 'top:6%;left:-6%', depth: 26, rot: -6 },
+  { text: 'Neon Monsoon, 98 h', id: 'spotify', pos: 'top:28%;right:-12%', depth: -22, rot: 5 },
+  { text: '37 don’t follow back', id: 'instagram', pos: 'bottom:24%;left:-14%', depth: 34, rot: 4 },
+  { text: 'Night owl', id: 'youtube', pos: 'bottom:6%;right:-4%', depth: -30, rot: -5 },
+  { text: 'Replies in 41 sec', id: 'netflix', pos: 'top:52%;right:-18%', depth: 18, rot: -3 },
 ];
 
 export function heroStage(): HTMLElement {
@@ -95,16 +95,16 @@ export function heroStage(): HTMLElement {
 }
 
 const TICKER = [
-  '👀 who texts first',
-  '🎧 your real all-time hours',
-  '🌙 your 3 AM YouTube habit',
-  '📣 214 advertisers know you',
-  '🍿 your binge record',
-  '⚡ the fastest replier',
-  '💔 who unfollowed you back',
-  '🔁 the song you had on repeat',
-  '😂 your top emoji',
-  '📅 your longest streak',
+  'who texts first',
+  'your real hours on Spotify',
+  'the 3 AM YouTube habit',
+  'how many advertisers have your name',
+  'your biggest Netflix binge',
+  'the fastest replier in the group',
+  'who doesn’t follow you back',
+  'the song you couldn’t stop playing',
+  'your most used emoji',
+  'your longest streak',
 ];
 
 export function ticker(): HTMLElement {
@@ -129,9 +129,9 @@ export function bento(): HTMLElement {
   const bubbles = h(
     'div',
     { className: 'bubbles' },
-    h('p', { className: 'b them', style: '--d:0.1s' }, 'you up? 👀'),
-    h('p', { className: 'b me', style: '--d:0.5s' }, 'always 😂'),
-    h('p', { className: 'b them', style: '--d:0.9s' }, 'Unwrapped says you texted first 231 times 👀'),
+    h('p', { className: 'b them', style: '--d:0.1s' }, 'you up?'),
+    h('p', { className: 'b me', style: '--d:0.5s' }, 'always'),
+    h('p', { className: 'b them', style: '--d:0.9s' }, 'apparently you texted first 231 times'),
   );
   const card = h(
     'div',
@@ -150,7 +150,7 @@ export function bento(): HTMLElement {
   return h(
     'div',
     { className: 'bento' },
-    tile('b-clock', 'youtube', 'Watching', 'Your 24-hour clock', h('div', { className: 'bento-clock' }, clockSvg(NIGHT, 300)), 'Night owl, early bird or 3 AM scroller — your clock knows.'),
+    tile('b-clock', 'youtube', 'Watching', 'Your day, as a clock', h('div', { className: 'bento-clock' }, clockSvg(NIGHT, 300)), 'When you’re most on your phone. Mine peaks at 9 PM.'),
     tile(
       'b-top',
       'spotify',
@@ -168,14 +168,14 @@ export function bento(): HTMLElement {
       ),
     ),
     tile('b-chat', 'whatsapp', 'Chatting', 'Who texts first?', bubbles),
-    tile('b-card', 'spotify', 'Share', 'Cards worth posting', card, 'Story-sized, drawn on your phone.'),
-    tile('b-heat', 'netflix', 'Bingeing', 'Every week, mapped', heatEl, 'Day × hour. Fridays at 11 PM, guilty.'),
+    tile('b-card', 'spotify', 'Share', 'A card to post', card, '1080 × 1920, made on your phone.'),
+    tile('b-heat', 'netflix', 'Bingeing', 'Your week', heatEl, 'One square per hour. Darker means busier.'),
     tile(
       'b-ads',
       'instagram',
       'Scrolling',
-      'What they don’t show you',
-      h('div', { className: 'ads' }, h('span', { className: 'ads-n' }, '214'), h('span', {}, 'advertisers have a list with you on it')),
+      'Who has your name',
+      h('div', { className: 'ads' }, h('span', { className: 'ads-n' }, '214'), h('span', {}, 'advertisers uploaded a list with your name on it')),
     ),
   );
 }

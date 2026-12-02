@@ -1,0 +1,492 @@
+/* =============================================================================
+   Designer pass
+   Same night palette and app colours. Fewer effects, more decisions:
+   condensed poster type, an italic serif for accents, handwriting for notes,
+   tighter corners, flat colour, printed-label stickers.
+   ============================================================================= */
+
+:root {
+  --display: 'Archivo Variable', 'Arial Narrow', system-ui, sans-serif;
+  --serif: 'Fraunces Variable', Georgia, serif;
+  --hand: 'Caveat Variable', 'Segoe Print', cursive;
+  --r: 12px;
+}
+
+/* ------------------------------------------------------------ type */
+h1,
+h2,
+h3,
+.dcard-value,
+.dh-value,
+.st-value,
+.st-verb,
+.st-cover-title,
+.st-title,
+.st-q,
+.mini-value,
+.ads-n,
+.ps-n,
+.cm-v,
+.dz-title,
+.tile-name,
+.stat dd,
+.st-rv,
+.st-l,
+.st-n,
+.rank,
+.clock-peak,
+.ticker span {
+  font-stretch: 72%;
+  letter-spacing: -0.005em;
+}
+.hero h1 {
+  font-weight: 800;
+  font-size: clamp(3.6rem, 8.4vw, 7.6rem);
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+.serif,
+.rot-word,
+.hero h1 em,
+.show h2 em,
+.privacy h2 em,
+.note-sign {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 500;
+  font-stretch: 100%;
+  letter-spacing: -0.02em;
+}
+.rot-word {
+  animation: none;
+  color: var(--c, var(--brand));
+}
+.rot-word.swap {
+  animation: rot-swap 0.45s var(--ease) both;
+}
+@keyframes rot-swap {
+  from {
+    opacity: 0;
+    transform: translateY(0.18em);
+  }
+}
+/* The outlined "unwrapped." was the most template-looking thing on the page. */
+.h1-end {
+  color: var(--text);
+  -webkit-text-stroke: 0;
+}
+.hand {
+  font-family: var(--hand);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+/* ------------------------------------------------------------ remove the tells */
+body.on-landing::before {
+  display: none;
+}
+body.on-landing::after {
+  opacity: 0.045;
+}
+.hero::before {
+  display: none;
+}
+.grad {
+  background: none;
+  color: inherit;
+}
+.tilt::after {
+  display: none;
+}
+.tilt,
+.tilt:hover {
+  transform: none;
+}
+.tile:hover,
+.dcard:hover,
+.bento-tile:hover {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18);
+}
+
+/* Flat colour instead of glow gradients */
+.tile,
+.dcard,
+.bento-tile,
+.guide,
+.fan-card {
+  background: var(--bg);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  border-radius: var(--r);
+}
+.detail-hero {
+  background: var(--bg2);
+}
+.story-frame {
+  background: var(--bg);
+  border-radius: 18px;
+}
+.story-frame::after {
+  border-width: 46px;
+  border-color: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.mini {
+  background: var(--bg);
+}
+.stat,
+.sec {
+  border-radius: 10px;
+}
+.btn {
+  border-radius: 10px;
+}
+.btn.primary {
+  box-shadow: none;
+}
+.btn.primary:hover {
+  box-shadow: none;
+  filter: brightness(1.06);
+}
+.seg,
+.seg button {
+  border-radius: 9px;
+}
+.chips li {
+  border-radius: 6px;
+}
+.ranked li,
+.ranked-bar {
+  border-radius: 6px;
+}
+.toast {
+  border-radius: 10px;
+}
+
+/* ------------------------------------------------------------ logo: a bow */
+.wm-box {
+  display: none;
+}
+.wm-bow {
+  color: var(--brand);
+  margin-right: 2px;
+}
+.wordmark {
+  font-family: var(--display);
+  font-stretch: 72%;
+  font-size: 1.7rem;
+  letter-spacing: 0;
+}
+
+/* ------------------------------------------------------------ hero label */
+.pill {
+  border: 0;
+  background: none;
+  padding: 0;
+  gap: 12px;
+  font: 500 0.74rem/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pill-dot {
+  width: 28px;
+  height: 1px;
+  border-radius: 0;
+  background: var(--brand);
+  box-shadow: none;
+}
+
+/* ------------------------------------------------------------ stickers = printed labels */
+.sticker {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 0;
+  border-radius: 3px;
+  backdrop-filter: none;
+  font: 700 0.95rem/1 var(--display);
+  font-stretch: 80%;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  padding: 10px 14px 9px;
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.7);
+}
+.sticker::before {
+  /* a strip of tape */
+  content: '';
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 46px;
+  height: 16px;
+  margin-left: -23px;
+  background: rgba(255, 255, 255, 0.32);
+  rotate: calc(var(--rot) * -1.5);
+}
+.stage-glow {
+  background: radial-gradient(circle, rgba(255, 106, 61, 0.14), transparent 62%);
+}
+.stage-ring::before,
+.stage-ring::after {
+  box-shadow: none;
+}
+.phone {
+  box-shadow:
+    0 0 0 1.5px rgba(255, 255, 255, 0.12),
+    0 50px 90px -30px rgba(0, 0, 0, 0.9);
+}
+
+/* hand-written margin note with a drawn arrow */
+.margin-note {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--text);
+  font-size: 1.55rem;
+  line-height: 1;
+  rotate: -6deg;
+  pointer-events: none;
+}
+.margin-note svg {
+  flex: none;
+  color: var(--brand);
+}
+.hero-note {
+  left: -6%;
+  bottom: 9%;
+}
+
+/* ------------------------------------------------------------ ticker */
+.ticker {
+  background: none;
+}
+.ticker span {
+  font: 600 1.35rem/1 var(--serif);
+  font-style: italic;
+  font-stretch: 100%;
+  letter-spacing: -0.01em;
+}
+.ticker span::after {
+  content: '/';
+  font-style: normal;
+  color: var(--faint);
+  margin: 0 26px;
+}
+
+/* ------------------------------------------------------------ editorial section heads */
+.section-head .eyebrow,
+.show .eyebrow,
+.privacy .eyebrow {
+  color: var(--muted);
+}
+.sec-num {
+  display: flex;
+  gap: 14px;
+  align-items: baseline;
+  padding-top: 14px;
+  border-top: 1px solid var(--line-2);
+  margin-bottom: 26px;
+  font: 500 0.74rem/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sec-num b {
+  color: var(--text);
+  font-weight: 500;
+}
+.show .section-head h2,
+.section-head h2,
+.privacy h2 {
+  font-size: clamp(2.8rem, 6.4vw, 5.4rem);
+  line-height: 0.9;
+}
+.section-head em,
+.show h2 em {
+  color: var(--brand);
+}
+
+/* ------------------------------------------------------------ bento: varied, not uniform */
+.bento {
+  gap: 12px;
+}
+.bento-tile {
+  border-radius: 10px;
+  padding: 22px;
+}
+.bento-tile h3 {
+  font-size: 1.9rem;
+  margin-bottom: 14px;
+}
+.b-ads {
+  background: var(--accent);
+  color: var(--on-accent);
+  box-shadow: none;
+}
+.b-ads .eyebrow,
+.b-ads .ads-n {
+  color: var(--on-accent);
+}
+.ads-n {
+  font-size: 8rem;
+}
+.b-card {
+  background: var(--bg2);
+}
+.card-mock {
+  border-radius: 8px;
+}
+.bubbles .b {
+  border-radius: 14px;
+}
+
+/* ------------------------------------------------------------ apps + dropzone */
+.tile-wait {
+  border-radius: 4px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+.dropzone {
+  border-radius: 12px;
+}
+.dz-icon {
+  border-radius: 10px;
+}
+
+/* ------------------------------------------------------------ maker's note */
+.maker {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 48px;
+  align-items: start;
+  padding-top: 24px;
+  padding-bottom: 110px;
+}
+.maker-letter {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--text);
+  max-width: 34em;
+}
+.maker-letter p + p {
+  margin-top: 16px;
+}
+.note-sign {
+  display: block;
+  margin-top: 22px;
+  font-family: var(--hand);
+  font-style: normal;
+  font-size: 2.2rem;
+  color: var(--brand);
+}
+.privacy-mark {
+  border-radius: 14px;
+  background: #0a4a40;
+}
+.ps-n {
+  font-size: 11rem;
+}
+
+/* ------------------------------------------------------------ story + dashboard */
+.st-cover-title,
+.st-verb {
+  letter-spacing: -0.005em;
+}
+.st-hint {
+  font-family: var(--hand);
+  font-size: 1.4rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.dcard {
+  min-height: 280px;
+}
+.badge {
+  border-radius: 4px;
+}
+.spinner {
+  border-radius: 50%;
+  background: none;
+  border: 3px solid rgba(255, 255, 255, 0.15);
+  border-top-color: var(--brand);
+}
+.progress-card,
+.guide {
+  border-radius: 14px;
+}
+
+@media (max-width: 900px) {
+  .maker {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .hero-note {
+    left: 2%;
+    bottom: 4%;
+  }
+}
+@media (max-width: 600px) {
+  .hero h1 {
+    font-size: clamp(3.2rem, 17vw, 4.6rem);
+  }
+  .margin-note {
+    font-size: 1.25rem;
+  }
+  .ads-n {
+    font-size: 6rem;
+  }
+  .ps-n {
+    font-size: 7rem;
+  }
+}
+
+.mini .clock-sub {
+  display: none;
+}
+
+
+.section-head {
+  max-width: 920px;
+}
+.section-head .muted {
+  max-width: 36em;
+}
+
+
+.maker h2 {
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+  line-height: 0.9;
+}
+
+
+.st-value {
+  font-size: 36cqi;
+  line-height: 0.82;
+}
+.st-value.long {
+  font-size: 19cqi;
+}
+.st-value.xlong {
+  font-size: 13cqi;
+}
+.st-cover-title {
+  font-size: 19cqi;
+}
+.st-verb {
+  font-size: 25cqi;
+}
+.story-backdrop {
+  background: rgba(6, 6, 9, 0.96);
+}
+.story-frame::after {
+  border-color: var(--bg2);
+}
+.dh-value {
+  font-size: clamp(5.4rem, 15vw, 12rem);
+}
+.dcard-value {
+  font-size: clamp(3.6rem, 7vw, 6.2rem);
+}
+

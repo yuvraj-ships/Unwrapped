@@ -160,12 +160,12 @@ function summarize(data: InstagramData, period: Period): Summary {
   if (nothing) return { empty: true, headline: { label: 'messages', value: '0' }, stats: [], slides: [], sections: [], share: [] };
 
   const slides: Slide[] = [];
-  if (msgs.length) slides.push({ kind: 'big', kicker: `Instagram DMs, ${when}`, value: fmt(msgs.length), unit: 'messages', caption: `in ${fmt(threads.length)} conversations${mine ? ` — ${fmt(mine)} of them from you` : ''}.` });
-  if (topPeople[0]) slides.push({ kind: 'big', kicker: 'Your DM bestie', value: topPeople[0].label, caption: `${topPeople[0].display} back and forth.` });
-  if (topPeople.length > 2) slides.push({ kind: 'list', kicker: 'Top DMs', title: 'Your inner circle', items: topPeople.slice(0, 5) });
-  if (data.followers.length) slides.push({ kind: 'big', kicker: 'Your people', value: fmt(data.followers.length), unit: 'followers', caption: `You follow ${fmt(data.following.length)}. ${period !== 'all' && newFollowers ? `${fmt(newFollowers)} followed you ${when}.` : ''}` });
-  if (notBack.length) slides.push({ kind: 'big', kicker: 'Plot twist', value: fmt(notBack.length), unit: 'accounts', caption: 'you follow don’t follow you back. (Brands and celebs count too.)' });
-  if (likes.length) slides.push({ kind: 'big', kicker: 'Double taps', value: fmt(likes.length), unit: 'likes', caption: `${comments.length ? `plus ${fmt(comments.length)} comments` : 'given'} ${when}.` });
+  if (msgs.length) slides.push({ kind: 'big', kicker: `Instagram DMs, ${when}`, value: fmt(msgs.length), unit: 'messages', caption: `in ${fmt(threads.length)} conversations${mine ? `. ${fmt(mine)} of them were yours` : ''}.` });
+  if (topPeople[0]) slides.push({ kind: 'big', kicker: 'Most messaged', value: topPeople[0].label, caption: `${topPeople[0].display} back and forth.` });
+  if (topPeople.length > 2) slides.push({ kind: 'list', kicker: 'Top DMs', title: 'Who you talk to', items: topPeople.slice(0, 5) });
+  if (data.followers.length) slides.push({ kind: 'big', kicker: 'Followers', value: fmt(data.followers.length), unit: 'followers', caption: `You follow ${fmt(data.following.length)}. ${period !== 'all' && newFollowers ? `${fmt(newFollowers)} followed you ${when}.` : ''}` });
+  if (notBack.length) slides.push({ kind: 'big', kicker: 'Not following back', value: fmt(notBack.length), unit: 'accounts', caption: 'you follow don’t follow you back. Brands and famous people count too.' });
+  if (likes.length) slides.push({ kind: 'big', kicker: 'Likes', value: fmt(likes.length), unit: 'likes', caption: `${comments.length ? `plus ${fmt(comments.length)} comments` : 'given'} ${when}.` });
   if (msgs.length) slides.push({ kind: 'clock', kicker: 'When you DM', title: type.name, hours, caption: type.caption });
   if (data.advertisers.length) slides.push({ kind: 'big', kicker: 'Who has your data', value: fmt(data.advertisers.length), unit: 'advertisers', caption: 'uploaded a list with you on it, or used your activity to target you.' });
   if (data.topics.length) slides.push({ kind: 'list', kicker: 'What Instagram thinks you like', title: 'Your ad interests', items: data.topics.slice(0, 6).map((t, i) => ({ label: t, value: 6 - i, display: '' })) });
@@ -199,7 +199,7 @@ function summarize(data: InstagramData, period: Period): Summary {
     ],
     share: [
       ...(msgs.length ? [{ label: 'DMs', value: fmt(msgs.length) }] : []),
-      ...(topPeople[0] ? [{ label: 'DM bestie', value: topPeople[0].label }] : []),
+      ...(topPeople[0] ? [{ label: 'most messaged', value: topPeople[0].label }] : []),
       { label: 'followers', value: fmt(data.followers.length) },
       ...(data.advertisers.length ? [{ label: 'advertisers with my data', value: fmt(data.advertisers.length) }] : [{ label: 'likes given', value: fmt(likes.length) }]),
     ].slice(0, 4),
@@ -224,7 +224,7 @@ export const instagram: Source<InstagramData> = {
       'Tap “Download your information” → Download or transfer information → pick your Instagram account.',
       'Choose “Some of your information” → select Messages, Followers and following, Likes, Ads information, Personal information.',
       'Choose “Download to device”, Date range: All time, Format: JSON (important!), Media quality: Low.',
-      'You get a notification when it is ready — download the ZIP.',
+      'Instagram sends a notification when it’s ready. Download the ZIP.',
     ],
     drop: 'The instagram-….zip file (drop all parts if it was split).',
     tip: 'Pick JSON, not HTML. Low media quality keeps the file small.',

@@ -1,7 +1,7 @@
 import type { Stat } from '../types.js';
 import { themes } from './themes.js';
 
-const DISPLAY = '"Bricolage Grotesque Variable", "Arial Black", sans-serif';
+const DISPLAY = '"Archivo Variable", "Arial Narrow", sans-serif';
 const BODY = '"Instrument Sans Variable", Arial, sans-serif';
 const MONO = '"IBM Plex Mono", monospace';
 
@@ -43,6 +43,8 @@ export async function renderCard(opts: { theme: keyof typeof themes; kicker: str
   canvas.width = W;
   canvas.height = H;
   const ctx = canvas.getContext('2d')!;
+  // Condensed poster type, like the page (ignored by browsers that don't support it).
+  (ctx as CanvasRenderingContext2D & { fontStretch?: string }).fontStretch = 'condensed';
 
   // Background: base + two soft glows.
   ctx.fillStyle = t.bg;
@@ -127,7 +129,7 @@ export async function renderCard(opts: { theme: keyof typeof themes; kicker: str
   ctx.fillText('unwrapped', pad, H - 150);
   ctx.globalAlpha = 0.6;
   ctx.font = `500 30px ${BODY}`;
-  ctx.fillText('made privately · nothing was uploaded', pad, H - 100);
+  ctx.fillText('Made on my phone. Nothing was uploaded.', pad, H - 100);
   ctx.globalAlpha = 1;
 
   return new Promise((resolve, reject) => canvas.toBlob((b) => (b ? resolve(b) : reject(new Error('Could not create image'))), 'image/png'));
