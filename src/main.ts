@@ -10,7 +10,9 @@ import { collect, filesFromDrop, filesFromInput } from './ingest/collect.js';
 import { demoFiles } from './demo/generate.js';
 import { $, h, svg } from './ui/dom.js';
 import { glyph, themes, themeVars } from './ui/themes.js';
-import { renderSection } from './ui/charts.js';
+import { clockSvg, renderSection } from './ui/charts.js';
+import { bento, heroStage, ticker } from './ui/showcase.js';
+import { confetti, parallax, revealOnScroll, tilt } from './ui/fx.js';
 import { playStory, type StorySlide } from './ui/story.js';
 import { renderCard, shareOrDownload, type CardRow } from './ui/share.js';
 
@@ -51,6 +53,7 @@ const periodText = (p: Period = period) => (p === 'all' ? 'All time' : String(p)
 function route() {
   const hash = location.hash.replace(/^#\/?/, '');
   const [page, id] = hash.split('/');
+  document.body.classList.remove('on-landing');
   if (page === 'you' && loaded.size) renderDashboard();
   else if (page === 'app' && id && loaded.has(id as SourceId)) renderDetail(id as SourceId);
   else renderLanding();
@@ -116,6 +119,7 @@ async function loadUserFiles(items: { file: File; path: string }[]) {
       return;
     }
     toast(`Unwrapped ${added.map((id) => byId(id).name).join(' + ')} ✨`);
+    confetti(added.map((id) => themes[id].accent));
     setDefaultPeriod();
     go(added.length === 1 && loaded.size === 1 ? `#/app/${added[0]}` : '#/you');
   } catch (err) {
@@ -270,14 +274,6 @@ function openGuide(id: SourceId) {
 
 // ---------------------------------------------------------------------------- landing
 
-const PREVIEW: { id: SourceId; kicker: string; value: string; unit: string }[] = [
-  { id: 'spotify', kicker: 'Listening', value: '1,284', unit: 'hours of music' },
-  { id: 'youtube', kicker: 'Watching', value: '3,412', unit: 'videos' },
-  { id: 'whatsapp', kicker: 'Chatting', value: '48,203', unit: 'messages' },
-  { id: 'instagram', kicker: 'Scrolling', value: '214', unit: 'advertisers have your data' },
-  { id: 'netflix', kicker: 'Bingeing', value: '9', unit: 'episodes in one day' },
-];
-
 function renderLanding() {
   document.title = 'Unwrapped — your year in every app, privately';
   const rotating = h('span', { className: 'rotator' }, h('span', { className: 'rot-word' }, 'Spotify'));
@@ -303,21 +299,7 @@ function renderLanding() {
     $('#apps').scrollIntoView({ behavior: 'smooth' });
   });
 
-  const fan = h(
-    'div',
-    { className: 'fan', 'aria-hidden': 'true' },
-    PREVIEW.map((p, i) =>
-      h(
-        'div',
-        { className: 'fan-card', style: `${themeVars(p.id)}--i:${i}` },
-        h('div', { className: 'fc-bars' }, [0, 1, 2, 3, 4].map((b) => h('span', { className: b <= i ? 'on' : '' }))),
-        h('span', { className: 'fc-glyph' }, svg(glyph(p.id, 34))),
-        h('p', { className: 'fc-kicker' }, p.kicker),
-        h('p', { className: 'fc-value' }, p.value),
-        h('p', { className: 'fc-unit' }, p.unit),
-      ),
-    ),
-  );
+  const stage = heroStage();
 
   const drop = h(
     'div',
@@ -364,7 +346,20 @@ function renderLanding() {
         h('div', { className: 'cta' }, playSample, ownData),
         h('p', { className: 'fine' }, 'No signup · Works offline · Your files never leave your device'),
       ),
-      fan,
+      stage,
+    ),
+    ticker(),
+    h(
+      'section',
+      { className: 'show wrap', id: 'how' },
+      h(
+        'header',
+        { className: 'section-head reveal' },
+        h('p', { className: 'eyebrow' }, 'What you get'),
+        h('h2', {}, 'The stuff your apps', h('br'), h('span', { className: 'grad' }, 'never show you.')),
+        h('p', { className: 'muted' }, 'A story you tap through, pages you can explore, and a card worth posting — for every year, or all of time.'),
+      ),
+      bento(),
     ),
     h(
       'section',
@@ -376,22 +371,7 @@ function renderLanding() {
     ),
     h(
       'section',
-      { className: 'how wrap', id: 'how' },
-      h('h2', {}, 'What you get'),
-      h(
-        'div',
-        { className: 'how-grid' },
-        [
-          ['A story, not a spreadsheet', 'Full-screen slides you tap through — your top artist, your 3 AM YouTube habit, who always texts first.'],
-          ['Every year, or all of it', 'Flip between 2026, 2025 or all time. Real all-time numbers, not just the last twelve months.'],
-          ['Cards worth posting', 'Save a story-sized card of your year and share it. Made on your device, in one tap.'],
-          ['The stuff they don’t show you', 'How many advertisers have your data, what Instagram thinks you like, who doesn’t follow you back.'],
-        ].map(([t, d], i) => h('div', { className: 'how-item' }, h('span', { className: 'how-n mono' }, `0${i + 1}`), h('h3', {}, t!), h('p', { className: 'muted' }, d!))),
-      ),
-    ),
-    h(
-      'section',
-      { className: 'privacy wrap', id: 'privacy' },
+      { className: 'privacy wrap reveal', id: 'privacy' },
       h('div', { className: 'privacy-mark', 'aria-hidden': 'true' }, svg('<svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.6" fill="currentColor"/></svg>')),
       h(
         'div',
@@ -404,8 +384,13 @@ function renderLanding() {
           ['Everything is read and counted inside your browser', 'A strict security policy blocks the page from sending data anywhere', 'Close the tab and it’s gone — nothing is saved', 'Turn off your Wi-Fi after the page loads. It still works.'].map((t) => h('li', {}, t)),
         ),
       ),
+      h('div', { className: 'privacy-stat', 'aria-hidden': 'true' }, h('span', { className: 'ps-n' }, '0'), h('span', { className: 'ps-l' }, 'bytes uploaded. Ever.')),
     ),
   );
+  document.body.classList.add('on-landing');
+  parallax(stage);
+  app.querySelectorAll<HTMLElement>('.tile, .bento-tile').forEach((t) => tilt(t, 6));
+  revealOnScroll(app);
 }
 
 // ---------------------------------------------------------------------------- dashboard
@@ -425,9 +410,11 @@ function renderDashboard() {
       return h('article', { className: 'dcard missing', style: themeVars(s.id) }, h('span', { className: 'tile-glyph' }, svg(glyph(s.id, 28))), h('p', { className: 'tile-verb' }, s.verb), h('h3', { className: 'tile-name' }, s.name), add);
     }
     const sum = summaryOf(s.id);
+    const clock = sum.slides.find((sl) => sl.kind === 'clock');
     const open = h(
       'a',
       { className: 'dcard', href: `#/app/${s.id}`, style: `${themeVars(s.id)}--d:${i * 70}ms` },
+      clock && clock.kind === 'clock' ? h('span', { className: 'dcard-clock', 'aria-hidden': 'true' }, clockSvg(clock.hours, 200, false)) : null,
       h('div', { className: 'tile-top' }, h('span', { className: 'tile-glyph' }, svg(glyph(s.id, 28))), loaded.get(s.id)!.sample ? h('span', { className: 'badge' }, 'sample') : null),
       h('p', { className: 'tile-verb' }, `${s.verb} · ${s.name}`),
       sum.empty ? h('p', { className: 'dcard-empty' }, `Nothing ${period === 'all' ? '' : `in ${period}`}`) : h('p', { className: 'dcard-value' }, sum.headline.value),
@@ -461,6 +448,7 @@ function renderDashboard() {
       h('p', { className: 'dash-foot muted' }, 'Everything here lives only in this tab. ', addMore, ' · ', clear),
     ),
   );
+  app.querySelectorAll<HTMLElement>('.dcard').forEach((c) => tilt(c, 5));
 }
 
 // ---------------------------------------------------------------------------- detail

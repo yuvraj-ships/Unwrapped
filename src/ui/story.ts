@@ -2,6 +2,7 @@ import type { Slide, SourceId } from '../types.js';
 import { clockSvg } from './charts.js';
 import { countUp, h, reducedMotion, svg } from './dom.js';
 import { glyph, themeVars, themes } from './themes.js';
+import { confetti } from './fx.js';
 
 export type StorySlide =
   | { theme: SourceId | 'all'; kind: 'cover'; title: string; sub: string }
@@ -62,14 +63,14 @@ function slideBody(s: StorySlide): HTMLElement {
     return h('div', { className: 'st st-app' }, h('span', { className: 'st-glyph' }, svg(glyph(s.theme, 120))), h('p', { className: 'st-kicker' }, s.name), h('h2', { className: 'st-verb' }, s.verb));
   }
   // outro
-  const btn = h('button', { className: 'btn on-dark', type: 'button' }, 'Save my card');
+  const btn = h('button', { className: 'btn primary big', type: 'button' }, 'Save my card 📸');
   btn.addEventListener('click', async (e) => {
     e.stopPropagation();
     btn.disabled = true;
     btn.textContent = 'Making your card…';
     await s.onShare();
     btn.disabled = false;
-    btn.textContent = 'Save my card';
+    btn.textContent = 'Save my card 📸';
   });
   return h(
     'div',
@@ -113,6 +114,10 @@ export function playStory(slides: StorySlide[]): Promise<void> {
       root.setAttribute('style', `--glow:${themes[s.theme].accent}`);
       const body = slideBody(s);
       stage.replaceChildren(body);
+      if ('kind' in s && s.kind === 'outro') {
+        const colors = [...new Set(s.rows.map((r) => themes[r.theme].accent))];
+        setTimeout(() => confetti(colors.length ? colors : [themes[s.theme].accent]), 250);
+      }
       bars.forEach((b, j) => b.classList.toggle('done', j < index));
       elapsedBefore = 0;
       started = performance.now();
