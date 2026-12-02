@@ -1,0 +1,30 @@
+{
+  "name": "unwrapped-app",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Your year in every app — a private Wrapped for WhatsApp, Spotify, YouTube, Instagram and Netflix, built from your own data export. Runs 100% in your browser.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.0",
+    "@fontsource-variable/instrument-sans": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "fflate": "^0.8.3"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  }
+}

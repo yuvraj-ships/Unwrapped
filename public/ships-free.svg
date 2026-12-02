@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" width="1080" height="1080">
+  <rect width="1080" height="1080" fill="#e0561f"/>
+  <g transform="translate(0 -46)">
+    <!-- sail: two facets, like a folded sheet -->
+    <polygon points="540,235 356,632 540,632" fill="#fffaf0"/>
+    <polygon points="540,235 540,632 724,632" fill="#f0dcc4"/>
+    <!-- hull -->
+    <polygon points="214,632 866,632 748,792 332,792" fill="#fffaf0"/>
+    <!-- the folded pocket in the middle of the hull -->
+    <polygon points="356,632 540,728 724,632" fill="#f0dcc4"/>
+    <!-- hull end folds -->
+    <polygon points="214,632 300,632 332,792" fill="#f0dcc4" opacity="0.55"/>
+    <polygon points="866,632 780,632 748,792" fill="#f0dcc4" opacity="0.55"/>
+    <!-- water -->
+    <path d="M318 868 q 37 -26 74 0 t 74 0 t 74 0 t 74 0 t 74 0 t 74 0" fill="none" stroke="#fffaf0" stroke-opacity="0.55" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M392 930 q 37 -26 74 0 t 74 0 t 74 0 t 74 0" fill="none" stroke="#fffaf0" stroke-opacity="0.33" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

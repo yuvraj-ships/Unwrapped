@@ -1,0 +1,28 @@
+name: Support a new app or export format
+description: An app you'd like added, or an export that isn't read correctly.
+labels: [app-support]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ⚠️ **Never attach your real export or screenshots of it.** It contains private messages and history.
+        Describe the file names and structure instead, with made-up values.
+  - type: input
+    id: app
+    attributes:
+      label: App
+      placeholder: e.g. Snapchat, Telegram, Apple Music, LinkedIn
+    validations:
+      required: true
+  - type: textarea
+    id: structure
+    attributes:
+      label: Files and structure
+      description: File names in the export and a tiny made-up example of their content.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What should it show / what went wrong?

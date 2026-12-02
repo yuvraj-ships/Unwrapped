@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="Wrapped for every app you use — WhatsApp, Spotify, YouTube, Instagram and Netflix — built from your own data export. Free, open source, and 100% private: it runs in your browser." />
+    <meta name="theme-color" content="#0d0c12" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="./ships-free.svg" type="image/svg+xml" />
+    <title>Unwrapped — your year in every app, privately</title>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="wordmark" href="#/" aria-label="Unwrapped home">
+          <span class="wm-box" aria-hidden="true"></span>unwrapped
+        </a>
+        <nav class="nav">
+          <a href="#how" class="hide-sm">What you get</a>
+          <a href="#privacy" class="hide-sm">Privacy</a>
+          <a class="repo-link" href="https://github.com/" target="_blank" rel="noopener">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="app"></main>
+
+    <footer class="footer">
+      <div class="wrap footer-inner">
+        <p><b>unwrapped</b> is free and open source (MIT), made by <a class="repo-link" href="https://github.com/" target="_blank" rel="noopener">Ships Free</a>.</p>
+        <p class="muted">Not affiliated with WhatsApp, Spotify, YouTube, Instagram or Netflix. App names are used only to say which export a file comes from.</p>
+      </div>
+    </footer>
+
+    <div class="drop-overlay" aria-hidden="true"><p>Drop it. It stays on your device.</p></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
